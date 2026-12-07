@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- Copyright 2026 ビブリオブッコ合同会社
+     SPDX-License-Identifier: Apache-2.0 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漢字の種別</title>
+<style>
+:root{--joyo:#5f6b7a;--jinmei:#1f6fb5;--std:#1c7c4a;--simple:#b86a00;--other:#c0392b;--line:#d9dde3;--bg:#fafbfc}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:"Hiragino Sans","Yu Gothic",sans-serif;color:#1c2430;background:var(--bg);line-height:1.6}
+main{max-width:920px;margin:0 auto}
+h1{font-size:20px;margin:0 0 4px}
+p.lead{margin:0 0 16px;color:#566;font-size:14px}
+textarea{width:100%;min-height:96px;padding:10px 12px;font-size:18px;font-family:inherit;border:1px solid var(--line);border-radius:6px;background:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0;font-size:13px}
+.chip{display:inline-block;padding:1px 8px;border-radius:10px;color:#fff;font-size:12px;white-space:nowrap}
+.joyo{background:var(--joyo)}.jinmei{background:var(--jinmei)}.std{background:var(--std)}.simple{background:var(--simple)}.other{background:var(--other)}
+#text{margin:16px 0;padding:12px;background:#fff;border:1px solid var(--line);border-radius:6px;font-size:22px;white-space:pre-wrap;word-break:break-all;min-height:48px}
+#text span{border-bottom:3px solid;padding-bottom:1px}
+#text .joyo{background:none;border-color:transparent}
+#text .jinmei{background:none;border-color:var(--jinmei);color:var(--jinmei)}
+#text .std{background:none;border-color:var(--std);color:var(--std)}
+#text .simple{background:none;border-color:var(--simple);color:var(--simple)}
+#text .other{background:none;border-color:var(--other);color:var(--other)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:6px;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:#566;font-weight:600;background:#f1f3f6}
+td.ch{font-size:28px;width:56px;text-align:center;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+td.cp{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#566;width:84px}
+td.note{color:#455;font-size:13px}
+label{font-size:13px;color:#455;display:inline-flex;gap:6px;align-items:center;margin:8px 0}
+footer{margin-top:24px;font-size:12px;color:#667}
+footer li{margin:4px 0}
+footer h2{font-size:13px;margin:16px 0 4px;color:#344}
+footer p{margin:4px 0}
+footer a{color:#1f6fb5}
+.mail{font-family:ui-monospace,Menlo,monospace;user-select:all}
+</style>
+</head>
+<body>
+<main>
+<h1>漢字の種別</h1>
+<p class="lead">字・語・文を入れると、漢字1字ずつの種別を出します。通信はしません。</p>
+<textarea id="in" autofocus placeholder="例：晩餐会で障碍者の鴎外を繋ぐ">晩餐会 障碍 繋ぐ 繫ぐ 鴎 鷗 醤油 餡</textarea>
+<div class="legend" id="legend"></div>
+<label><input type="checkbox" id="hideJoyo"> 常用漢字を一覧に出さない</label>
+<div id="text"></div>
+<table>
+<thead><tr><th>字</th><th>符号位置</th><th>種別</th><th>備考</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<footer>
+<h2>このページについて</h2>
+<p>開発の必要に迫られて急ぎ作ったもので、遺憾ながら不正確さを残しています。字の表のうち3つは Wikipedia の一覧から取り、告示や答申の原本と1字ずつ照らしていません。確かな判断には、下の原本に当たってください。</p>
+<h2>種別の決め方</h2>
+<ul>
+<li>種別は重なる。人名用漢字で、表外漢字字体表の字でもある字は、両方を出す。文中の色は、常用漢字表・人名用漢字・印刷標準字体・簡易慣用字体・上記以外の順に、先に当たったもの。</li>
+<li>表外漢字字体表の5字（俱・𠮟・靱・吞・﨟）は、別の符号位置の字（倶・叱・靭・呑・臈）で書いても印刷標準字体とする。</li>
+<li>字の形の細かな違い（同じ符号位置で、フォントによって変わる形）は見分けない。見ているのは符号位置だけ。</li>
+</ul>
+<h2>字の表の出どころ</h2>
+<ul>
+<li><b>常用漢字表</b>（2136字）：平成22年内閣告示第2号。原本は文化庁の <a href="https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/joyokanjihyo_20101130.pdf">常用漢字表（PDF）</a>。字の一覧は Wikipedia「<a href="https://ja.wikipedia.org/wiki/%E5%B8%B8%E7%94%A8%E6%BC%A2%E5%AD%97%E4%B8%80%E8%A6%A7">常用漢字一覧</a>」から取った（2026年9月20日）。</li>
+<li><b>人名用漢字</b>（864字）：戸籍法施行規則の別表第二。法務省の案内は <a href="https://www.moj.go.jp/MINJI/minji86.html">子の名に使える漢字</a>。字の一覧は Wikipedia「<a href="https://ja.wikipedia.org/wiki/%E4%BA%BA%E5%90%8D%E7%94%A8%E6%BC%A2%E5%AD%97">人名用漢字</a>」から取った（2026年9月20日）。</li>
+<li><b>表外漢字字体表の印刷標準字体</b>（1022字）：国語審議会答申（平成12年12月8日）。原本は文化庁の <a href="https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/22/pdf/jitaihyo.pdf">字体表（PDF）</a>。字の一覧は Wikipedia「<a href="https://ja.wikipedia.org/w/index.php?title=%E8%A1%A8%E5%A4%96%E6%BC%A2%E5%AD%97%E5%AD%97%E4%BD%93%E8%A1%A8%E3%81%AE%E6%BC%A2%E5%AD%97%E4%B8%80%E8%A6%A7&oldid=106766921">表外漢字字体表の漢字一覧</a>」の2025年10月9日の版から取った（2026年12月6日）。</li>
+<li><b>表外漢字字体表の簡易慣用字体</b>（22字）：同じ答申。文化庁の <a href="https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/22/pdf/jitaihyo.pdf">字体表（PDF）</a>の全18ページを目で読み、「簡易慣用」の欄に字のある行を書き写した（2026年12月1日）。</li>
+<li><b>字体表にない字体</b>（繋・顛の2字）：備考に、あたる印刷標準字体を出す。作者が足したもので、ほかにも同じ扱いにすべき字がある。</li>
+</ul>
+<h2>ライセンス</h2>
+<ul>
+<li>このページのプログラムは <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a> で提供する。© 2026 ビブリオブッコ合同会社。</li>
+<li>字の表は、ビブリオブッコ合同会社の校正エンジン <a href="https://github.com/BookoPub/makoto">makoto</a>（Apache License 2.0）のデータを写した。</li>
+<li>表外漢字字体表の字は、文化庁の資料をもとに、ビブリオブッコ合同会社が編集・加工して作成した。</li>
+<li>Wikipedia から取った字の一覧は、<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a> のもとで提供する。</li>
+</ul>
+<h2>作者と連絡先</h2>
+<p>小形克宏（ビブリオブッコ合同会社）。誤りや漏れを見つけたら、<span class="mail">ogwata+kanji@vivliobooko.co.jp</span> へお知らせください。<a href="https://github.com/BookoPub/kanji-syubetu/issues">GitHub の Issue</a> でも受け付けます。2026年12月7日作成。</p>
+</footer>
+</main>
+<script>
+const D = /*DATA*/;
+const joyo = new Set(D.joyo), jinmei = new Set(D.jinmei);
+const std = new Map(), simple = new Map(), gai = new Map();
+for (const [n, s, a] of D.hyogai) { std.set(s, {n, alt: a || null}); if (a) std.set(a, {n, alt: s}); }
+for (const [n, s, k] of D.kanyo) simple.set(k, {n, std: s});
+const hasSimple = new Map(D.kanyo.map(([n, s, k]) => [s, k]));
+for (const [o, s, n] of D.gai) gai.set(o, {std: s, n});
+const NAMES = {joyo: "常用漢字表", jinmei: "人名用漢字", std: "表外漢字字体表-印刷標準字体", simple: "表外漢字字体表-簡易慣用字体", other: "上記以外"};
+const han = /\p{Script=Han}/u;
+function kinds(c) {
+  const k = [];
+  if (joyo.has(c)) k.push("joyo");
+  if (jinmei.has(c)) k.push("jinmei");
+  if (std.has(c)) k.push("std");
+  if (simple.has(c)) k.push("simple");
+  return k.length ? k : ["other"];
+}
+function note(c) {
+  const out = [];
+  if (std.has(c)) {
+    const e = std.get(c);
+    out.push("字体表の番号 " + e.n);
+    if (e.alt) out.push("別の符号位置の字 " + e.alt);
+    if (hasSimple.has(c)) out.push("簡易慣用字体は " + hasSimple.get(c));
+  }
+  if (simple.has(c)) { const e = simple.get(c); out.push("印刷標準字体は " + e.std + "（字体表の番号 " + e.n + "）"); }
+  if (gai.has(c)) { const e = gai.get(c); out.push("字体表にない字体。あたる印刷標準字体は " + e.std + "（字体表の番号 " + e.n + "）"); }
+  return out.join("、");
+}
+const $ = id => document.getElementById(id);
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function render() {
+  const s = $("in").value, hide = $("hideJoyo").checked;
+  const text = $("text"), rows = $("rows"), seen = new Set(), count = {joyo: 0, jinmei: 0, std: 0, simple: 0, other: 0};
+  text.replaceChildren(); rows.replaceChildren();
+  for (const c of s) {
+    if (!han.test(c)) { text.append(c); continue; }
+    const k = kinds(c);
+    text.append(el("span", k[0], c));
+    if (seen.has(c)) continue;
+    seen.add(c); count[k[0]]++;
+    if (hide && k[0] === "joyo") continue;
+    const tr = el("tr");
+    tr.append(el("td", "ch", c), el("td", "cp", "U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")));
+    const td = el("td");
+    k.forEach(x => { td.append(el("span", "chip " + x, NAMES[x]), " "); });
+    tr.append(td, el("td", "note", note(c)));
+    rows.append(tr);
+  }
+  const lg = $("legend"); lg.replaceChildren();
+  for (const x of Object.keys(NAMES)) { const d = el("span"); d.append(el("span", "chip " + x, NAMES[x]), " " + count[x] + "字"); lg.append(d); }
+}
+$("in").addEventListener("input", render); $("hideJoyo").addEventListener("change", render); render();
+</script>
+</body>
+</html>
