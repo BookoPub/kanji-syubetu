@@ -47,3 +47,9 @@ python3 build.py <makoto の src/makoto/select/data のパス>
 - プログラムは Apache License 2.0（`LICENSE`）。© 2026 ビブリオブッコ合同会社
 - 表外漢字字体表の字は、文化庁の資料をもとに、ビブリオブッコ合同会社が編集・加工して作成した
 - Wikipedia から取った字の一覧は、[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) のもとで提供する
+
+## AI の関与
+
+このページとリポジトリのファイルは、小形克宏の指示のもとで Claude Code が書いた。
+
+Assisted-by: Claude Code:claude-fable-5-2
