@@ -28,17 +28,17 @@
 | 表外漢字字体表の印刷標準字体（1022字） | 国語審議会答申（平成12年12月8日）。[文化庁の PDF](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/22/pdf/jitaihyo.pdf) | Wikipedia「[表外漢字字体表の漢字一覧](https://ja.wikipedia.org/w/index.php?title=%E8%A1%A8%E5%A4%96%E6%BC%A2%E5%AD%97%E5%AD%97%E4%BD%93%E8%A1%A8%E3%81%AE%E6%BC%A2%E5%AD%97%E4%B8%80%E8%A6%A7&oldid=106766921)」の 2025-10-09 の版（2026-12-06） |
 | 表外漢字字体表の簡易慣用字体（22字） | 同じ答申 | 文化庁の PDF の全18ページを目で読んで書き写した（2026-12-01） |
 
-字の表は、ビブリオブッコ合同会社の校正エンジン makoto（未公開のリポジトリ）の `src/makoto/select/data/` にあるものを写した。
+字の表は `data/` にある。
 
 ## 作り直し方
 
-`index.html` は、`template.html` に字の表を埋め込んで作る。
+`index.html` は、`template.html` に `data/` の字の表を埋め込んで作る。
 
 ```bash
-python3 build.py <makoto の src/makoto/select/data のパス>
+python3 build.py
 ```
 
-makoto は未公開なので、このコマンドは makoto を手元に持つ人だけが使える。
+字の表を直すときは `data/` のファイルを直し、同じコマンドで作り直す。
 画面や注を直すときは `template.html` を直し、上のコマンドで `index.html` を作り直す。
 `index.html` を直接書きかえない。
 

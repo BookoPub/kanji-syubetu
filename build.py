@@ -3,13 +3,13 @@
 
 """template.html に字の表を埋め込んで index.html を作る。
 
-使い方: python3 build.py <makoto の src/makoto/select/data のパス>
+字の表は data/ にある。使い方: python3 build.py
 """
 
-import json, sys
+import json
 from pathlib import Path
-D = Path(sys.argv[1])
 HERE = Path(__file__).parent
+D = HERE / "data"
 def rows(name):
     return [l.split("\t") for l in (D/name).read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
 data = {
